@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Carrito - Perfumería Elegance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/STYLE.CSS">
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="IMG/logo/BIg Sur.png" alt="Mood Fragancias" class="logo-img">
+                </a>
+            </div>
+            <button class="hamburger" id="btn-hamburger" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="menu-navegacion">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Productos.html">Catálogo</a></li>
+                <li><a href="carrito.html" class="active">Carrito</a></li>
+                <li><a href="C0ontactos.html">Contacto</a></li>
+                <li><a href="MISION Y VISION.HTML">Nosotros</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section" style="height: 30vh; min-height: 200px;">
+            <video class="hero-video" autoplay loop muted playsinline>
+                <source src="IMG/logo/1783399133357 (1).mp4" type="video/mp4">
+                Tu navegador no soporta videos.
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Tu Carrito</h1>
+                <p>Revisa tus productos seleccionados antes de proceder al pago.</p>
+            </div>
+        </section>
+
+        <div class="section-container">
+            <div class="cart-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;">
+                <div class="cart-products" id="elementos-carrito"></div>
+
+                <div class="cart-summary" style="background: #f9f9f9; padding: 25px; border-radius: 6px; height: fit-content;">
+                    <h3 style="margin-bottom: 20px;">Resumen del Pedido</h3>
+                    <div class="summary-row" style="display: flex; justify-content: space-between; margin-bottom: 10px;"><span>Subtotal</span><span id="resumen-subtotal">$0.00</span></div>
+                    <div class="summary-row" style="display: flex; justify-content: space-between; margin-bottom: 10px;"><span>Envío</span><span class="shipping-free" style="color: #2ecc71; font-weight: 600;">Gratis</span></div>
+                    <hr class="summary-divider" style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
+                    <div class="summary-row total-row" style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; margin-bottom: 20px;"><span>Total Definitivo</span><span id="resumen-total">$0.00</span></div>
+                    <button class="btn-checkout" style="width: 100%; background: #111; color: #fff; padding: 12px; border: none; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; cursor: pointer; border-radius: 4px; margin-bottom: 10px;">Proceder al Pago</button>
+                    <a href="Productos.html" class="btn-continue-shopping" style="display: block; text-align: center; color: #555; font-size: 0.9rem; text-decoration: none;">Seguir comprando</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="copyright">
+                <p>&copy; 2026 Mood Fragancias. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function renderizarCarrito() {
+            const contenedor = document.getElementById('elementos-carrito');
+            if (!contenedor) return;
+            contenedor.innerHTML = "";
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+            if (carrito.length === 0) {
+                contenedor.innerHTML = "<p style='padding: 20px; color:#777;'>Tu carrito está vacío.</p>";
+                actualizarTotales(0);
+                return;
+            }
+
+            let subtotalGlobal = 0;
+            carrito.forEach(producto => {
+                const totalProducto = producto.precio * producto.cantidad;
+                subtotalGlobal += totalProducto;
+
+                const itemHTML = document.createElement('div');
+                itemHTML.className = "cart-item";
+                itemHTML.style = "display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #eee;";
+                itemHTML.innerHTML = `
+                    <div class="item-image-box" style="width: 70px; height: 70px; background: #f9f9f9; padding: 5px; border-radius: 4px;"><img src="${producto.img}" alt="${producto.nombre}" style="width:100%; height:100%; object-fit:contain;"></div>
+                    <div class="item-details" style="flex: 1;">
+                        <span class="item-brand" style="font-size:0.75rem; color:#777; text-transform:uppercase;">${producto.marca}</span>
+                        <h3 class="item-name" style="font-size:1rem; font-family:'Poppins', sans-serif;">${producto.nombre}</h3>
+                        <p class="item-price-unit" style="font-size:0.85rem; color:#333;">$${producto.precio.toFixed(2)}</p>
+                    </div>
+                    <div class="item-quantity" style="display:flex; align-items:center; gap:10px;">
+                        <button class="qty-btn" onclick="cambiarCantidad(${producto.id}, -1)" style="padding:2px 8px; cursor:pointer;">-</button>
+                        <span class="qty-number">${producto.cantidad}</span>
+                        <button class="qty-btn" onclick="cambiarCantidad(${producto.id}, 1)" style="padding:2px 8px; cursor:pointer;">+</button>
+                    </div>
+                    <div class="item-total-price" style="font-weight:600; min-width:70px; text-align:right;">$${totalProducto.toFixed(2)}</div>
+                    <button class="btn-remove" title="Eliminar" onclick="eliminarDelCarrito(${producto.id})" style="background:none; border:none; color:#e74c3c; cursor:pointer; font-size:1.1rem; margin-left:10px;">✕</button>
+                `;
+                contenedor.appendChild(itemHTML);
+            });
+            actualizarTotales(subtotalGlobal);
+        }
+
+        function cambiarCantidad(id, cambio) {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            const index = carrito.findIndex(item => item.id === id);
+            if (index !== -1) {
+                carrito[index].cantidad += cambio;
+                if (carrito[index].cantidad <= 0) carrito.splice(index, 1);
+                localStorage.setItem('carrito', JSON.stringify(carrito));
+                renderizarCarrito();
+            }
+        }
+
+        function eliminarDelCarrito(id) {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            carrito = carrito.filter(item => item.id !== id);
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            renderizarCarrito();
+        }
+
+        function actualizarTotales(subtotal) {
+            document.getElementById('resumen-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('resumen-total').innerText = `$${subtotal.toFixed(2)}`;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderizarCarrito();
+
+            const hamburgerBtn = document.getElementById('btn-hamburger');
+            const navMenu = document.getElementById('menu-navegacion');
+            if (hamburgerBtn && navMenu) {
+                hamburgerBtn.addEventListener('click', () => {
+                    navMenu.classList.toggle('open');
+                    hamburgerBtn.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

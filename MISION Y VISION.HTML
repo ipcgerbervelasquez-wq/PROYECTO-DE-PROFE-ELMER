@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Mood Fragancias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/STYLE.CSS">
+    <style>
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: center; }
+        .about-card { background: #f9f9f9; padding: 30px; border-radius: 6px; }
+        .about-icon { font-size: 2rem; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="IMG/logo/BIg Sur.png" alt="Mood Fragancias" class="logo-img">
+                </a>
+            </div>
+            <button class="hamburger" id="btn-hamburger" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="menu-navegacion">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Productos.html">Catálogo</a></li>
+                <li><a href="carrito.html">Carrito</a></li>
+                <li><a href="C0ontactos.html">Contacto</a></li>
+                <li><a href="MISION Y VISION.HTML" class="active">Nosotros</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <video class="hero-video" autoplay loop muted playsinline>
+                <source src="IMG/logo/1783399133357 (1).mp4" type="video/mp4">
+                Tu navegador no soporta videos.
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Siente la Elegancia</h1>
+                <p>Descubre colecciones que despiertan emociones y definen tu personalidad única.</p>
+                <a href="Productos.html" class="btn-discover">Explorar Catálogo</a>
+            </div>
+        </section>
+
+        <div class="section-container" style="margin-top: 40px; margin-bottom: 40px;">
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">✨</div>
+                    <h2>Misión</h2>
+                    <p>
+                        Nuestra misión en <strong>Mood Fragancias</strong> es ofrecer una colección exclusiva de alta perfumería que permita a cada cliente expresar su identidad, elevar su confianza y reflejar su estado de ánimo a través del poder de los aromas. Nos comprometemos a brindar una experiencia de compra elegante y accesible, garantizando fragancias de la más alta calidad que conecten con las emociones y el estilo de vida de quienes nos eligen.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">👁️</div>
+                    <h2>Visión</h2>
+                    <p>
+                        Convertirnos para el año 2030 en la tienda online y catálogo de referencia en el mundo de las fragancias, siendo reconocidos por nuestra curaduría exclusiva, sofisticación y la capacidad de conectar de manera personalizada con cada tipo de cliente (hombre, mujer y unisex). Aspiramos a expandir nuestra presencia digital e inspirar a las personas a descubrir su aroma ideal como el accesorio indispensable de su día a día.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="copyright">
+                <p>&copy; 2026 Mood Fragancias. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburgerBtn = document.getElementById('btn-hamburger');
+        const navMenu = document.getElementById('menu-navegacion');
+        if (hamburgerBtn && navMenu) {
+            hamburgerBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('open');
+                hamburgerBtn.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>
